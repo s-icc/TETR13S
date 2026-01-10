@@ -156,8 +156,8 @@ func spawn_shape(type):
 		await get_tree().create_timer(2).timeout
 		$"../Sprite2D".visible = true
 		$"../Sprite2D/AnimationPlayer".play("Animation")
-		discord_sdk.state = "Idle"
-		discord_sdk.refresh()
+		DiscordRPC.state = "Idle"
+		DiscordRPC.refresh()
 		$"../Musica".play()
 		input_band = true
 	

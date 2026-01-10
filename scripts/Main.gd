@@ -15,8 +15,8 @@ func _ready():
 	save_window.closed.connect(remove_save_window)
 	globals.reset_game()
 	
-	discord_sdk.state = "Playing Solo"
-	discord_sdk.refresh()
+	DiscordRPC.state = "Playing Solo"
+	DiscordRPC.refresh()
 	# mueve el nodo para que pueda apreciarse el shader
 	get_parent().move_child(self, 0)
 

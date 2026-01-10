@@ -5,8 +5,8 @@ extends Node2D
 @onready var globals = get_node("/root/Globals")
 # Called when the node enters the scene tree for the first time.
 func _ready():
-	discord_sdk.state = "Idle"
-	discord_sdk.refresh()
+	DiscordRPC.state = "Menus"
+	DiscordRPC.refresh()
 	# mueve el nodo para que pueda apreciarse el shader
 	get_parent().move_child.call_deferred(self, 0)
 	$TextureButton.button_pressed = shader.get_node("CRT-Shader").visible

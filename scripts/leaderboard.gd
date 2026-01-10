@@ -45,29 +45,38 @@ func load_score():
 		FileAccess.open(save_path, FileAccess.WRITE)
 		globals.highscore = 0
 
-func customComparison(a, b):
-	if int(a[1]) != int(b[1]):
-		if int(a[1]) < int(b[1]):
-			return true
-	return false
+func customComparison(a: Array, b: Array) -> bool:
+	var score_a := int(a[1])
+	var score_b := int(b[1])
+	return score_a > score_b
+
 
 func update_table():
 	var file = FileAccess.open(save_path, FileAccess.READ)
+	
+	if file == null:
+		return
+
 	var player = file.get_csv_line(":")
-	var players_arr: Array
+	var players_arr: Array = []
 	
 	# limpia las filas de la tabla
 	for child in table.get_children():
 		table.remove_child(child)
 	
-	# mientras haya lineas con datos de jugadores
+	# leer jugadores
 	while player.size() == 2:
 		players_arr.append(player)
 		player = file.get_csv_line(":")
-	
+
+	# si no hay jugadores, salir sin errores
+	if players_arr.is_empty():
+		globals.highscore = 0
+		file.close()
+		return
+
 	# ordena las filas
 	players_arr.sort_custom(customComparison)
-	players_arr.reverse()
 	
 	globals.highscore = int(players_arr[0][1])
 	for n in players_arr.size():
